@@ -1,0 +1,40 @@
+{
+  "extension": {
+    "version": "1.1.0",
+    "notes": "详情抽屉当前候选人院校横幅（canvas绘字识别）",
+    "files": [
+      {
+        "path": "extension/README.md",
+        "sha256": "8dd8c850cd5251f8df5fb25a7d393aa8e37af5f8d64d0d6a2ee2e4841cd82c75"
+      },
+      {
+        "path": "extension/content.css",
+        "sha256": "6b1ecd7a110180a644a6ed4d26dbcad03171a5536f3aa04a91d62637f144bd29"
+      },
+      {
+        "path": "extension/content.js",
+        "sha256": "285b10663444bc7048722d0dabce157a8e0c452de6ab24211e5bfd9ac1c626e1"
+      },
+      {
+        "path": "extension/data/schools-data.js",
+        "sha256": "52a6155c58a57781866fe3c21fd13638a8e17680c4e54d646a7554607b7dcc4b"
+      },
+      {
+        "path": "extension/manifest.json",
+        "sha256": "e688763f5c1bb1139d8e2dbfcab66d4973a9dc3ac69c36222f9910ea8299ead8"
+      },
+      {
+        "path": "extension/popup.html",
+        "sha256": "29cc9d1345d7767c60195820f82b558cf2a4d3dd71c4df11c6d4c30c7c16effc"
+      },
+      {
+        "path": "extension/popup.js",
+        "sha256": "00ac4deeace5f5ba8f39245a43188f3b0830b5fd79acc19bcf167718657f8134"
+      },
+      {
+        "path": "extension/shadow-hook.js",
+        "sha256": "f6cfc611356be94d00c671215036e0ac9dcdf4c57f0fd762d31fd24083ef2846"
+      }
+    ]
+  }
+}
