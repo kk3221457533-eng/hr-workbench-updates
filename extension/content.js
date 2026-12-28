@@ -666,7 +666,8 @@
     currentEl.appendChild(el('span', 'wb-cur-head', '当前候选人院校'));
     const hits = (cur.hits || []).slice(0, 12);
     if (!hits.length) {
-      currentEl.appendChild(el('span', 'wb-cur-none', '暂未命中名单院校，继续滚动简历可更新'));
+      currentEl.appendChild(el('span', 'wb-cur-none',
+        cur.pending ? '识别中…' : '暂未命中名单院校，继续滚动简历可更新'));
       return;
     }
     for (const h of hits) {
@@ -715,7 +716,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v1.1.5 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v1.1.6 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -734,7 +735,9 @@
     if (miniEl) {
       const cur2 = currentCandidate();
       miniEl.textContent = '';
-      if (cur2 && cur2.hits && cur2.hits.length) {
+      if (cur2 && cur2.pending && !(cur2.hits && cur2.hits.length)) {
+        miniEl.appendChild(el('span', 'wb-mini-name', '识别中…'));
+      } else if (cur2 && cur2.hits && cur2.hits.length) {
         const h = cur2.hits[0];
         miniEl.appendChild(el('span', 'wb-mini-name', h.n));
         if (h.pending) miniEl.appendChild(el('b', 'wb-badge wb-badge-pending', '待'));
@@ -806,9 +809,11 @@
      主世界钩子（shadow-hook.js）把每次 fillText/strokeText 的文字+坐标转过来，
      这里按「绝对纵坐标」聚类成行、行内按 x 排序，还原出可读文本后本地匹配院校。 */
   let canvasRecords = [];
+  let canvasSeen = new Set();
   let canvasProcTimer = null;
   let lastCanvasAt = 0;
   let switchGen = 0;
+  let genHasHits = false;
 
   function rebuildCanvasText(records) {
     // 加粗会同一位置画两遍 → 先按 (文本, x, 绝对y) 去重
@@ -861,10 +866,13 @@
     }
     const hits = [...seen.values()];
     if (hits.length) {
-      // 已命中：直接覆盖，后续“无命中的切片”不会把结果冲掉
+      genHasHits = true;
       currentNet = { hits, source: 'canvas', time: Date.now() };
+    } else if (!genHasHits) {
+      // 本位还没命中过：显示识别中，不空白；已命中过绝不被空切片冲掉
+      currentNet = { hits: [], pending: true, source: 'canvas', time: Date.now() };
     } else {
-      currentNet = { hits: [], source: 'canvas', time: Date.now() };
+      return;
     }
     if (IS_TOP) refreshPanel(); else reportToTop();
   }
@@ -875,35 +883,47 @@
     if (e.source !== window && e.origin !== location.origin) return;
     if (!Array.isArray(d.records)) return;
     const now = Date.now();
-    if (now - lastCanvasAt > 350) {
-      // 新一轮绘制 = 切换了候选人：清掉上一位的记录和结果，避免残留旧院校
-      canvasRecords = [];
-      currentNet = { hits: [], source: 'canvas', time: now };
-      if (IS_TOP) refreshPanel(); else reportToTop();
-    }
     lastCanvasAt = now;
+    let hasKeyword = false;
     for (const r of d.records) {
-      if (r && typeof r.t === 'string' && r.t) canvasRecords.push(r);
+      if (!r || typeof r.t !== 'string' || !r.t) continue;
+      const key = r.t + '|' + Math.round(r.x || 0) + '|' + Math.round((r.y || 0) + (r.ty || 0));
+      if (canvasSeen.has(key)) continue;
+      canvasSeen.add(key);
+      canvasRecords.push(r);
+      if (/大学|学院|学校|University|College/.test(r.t)) hasKeyword = true;
     }
-    // 上限保护：长简历滚动时避免无限累积
-    if (canvasRecords.length > 40000) canvasRecords.splice(0, 10000);
-    if (canvasProcTimer) clearTimeout(canvasProcTimer);
-    canvasProcTimer = setTimeout(processCanvasRecords, 0);
+    if (canvasRecords.length > 20000) {
+      canvasRecords.splice(0, 8000);
+      canvasSeen = new Set(canvasRecords.map((r) => r.t + '|' + Math.round(r.x || 0) + '|' + Math.round((r.y || 0) + (r.ty || 0))));
+    }
+    if (hasKeyword) {
+      // 院校行刚画出来：立刻匹配，不等防抖
+      if (canvasProcTimer) { clearTimeout(canvasProcTimer); canvasProcTimer = null; }
+      processCanvasRecords();
+    } else if (!canvasProcTimer) {
+      canvasProcTimer = setTimeout(processCanvasRecords, 16);
+    }
   }
   window.addEventListener('message', onCanvasMessage);
 
   let resetTimer = null;
   function resetCurrent() {
     canvasRecords = [];
+    canvasSeen = new Set();
+    genHasHits = false;
     lastCanvasAt = 0;
     switchGen++;
+    // 立刻显示识别中，不留旧院校、不空白
+    currentNet = { hits: [], pending: true, source: 'canvas', time: Date.now() };
+    if (IS_TOP) refreshPanel(); else reportToTop();
     if (resetTimer) clearTimeout(resetTimer);
     resetTimer = setTimeout(() => {
-      if (!canvasRecords.length) {
+      if (!genHasHits) {
         currentNet = { hits: [], source: 'canvas', time: Date.now() };
         if (IS_TOP) refreshPanel(); else reportToTop();
       }
-    }, 900);
+    }, 2500);
   }
   // 点左右切换按钮时立即清旧结果，等新候选人绘制后重新匹配
   document.addEventListener('click', (e) => {

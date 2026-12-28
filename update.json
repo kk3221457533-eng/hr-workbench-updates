@@ -1,7 +1,7 @@
 {
   "extension": {
-    "version": "1.1.5",
-    "notes": "切换滞后治理：绘制转发30ms、即时匹配",
+    "version": "1.1.6",
+    "notes": "院校识别不再空白：院校行即时匹配、空切片不冲掉结果、切换显示识别中",
     "files": [
       {
         "path": "extension/README.md",
@@ -13,7 +13,7 @@
       },
       {
         "path": "extension/content.js",
-        "sha256": "a8fa18f99c9498632274b9b86195b9fdb394ebe4638048bdcaba8fccb452583a"
+        "sha256": "52d3e88ee46d2295f4ffe5bdac9402a861f170d08537e3eb3e4c77d552892d40"
       },
       {
         "path": "extension/data/schools-data.js",
@@ -21,7 +21,7 @@
       },
       {
         "path": "extension/manifest.json",
-        "sha256": "834f96ab486a5bba6610d9bc81ed4970c558a1aee566cf8e8d1a4931e93efb8e"
+        "sha256": "6e63fc057f8bcfc75d346af4b3fa54d7b8c8dc3c0af757d1366ffb45bf45d638"
       },
       {
         "path": "extension/popup.html",
@@ -33,7 +33,7 @@
       },
       {
         "path": "extension/shadow-hook.js",
-        "sha256": "174788bd061109ac102f3a4d03409e4633144f2054a8fb82b3782863b96f6848"
+        "sha256": "a679c452ad8a36fbdaad7ba4495889973133acefcd4d472de725a92d3789f8dc"
       }
     ]
   }

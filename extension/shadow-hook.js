@@ -126,6 +126,8 @@
         ty: Math.round(getTy(canvas) || 0)
       });
       if (records.length > 8000) records.splice(0, 3000);
+      // 院校行一画出来立刻转发，不等防抖
+      if (/大学|学院|学校|University|College/.test(t)) { flush(); return; }
       // 防抖 + 硬上限双重保障：连续绘制时也定期吐一批，避免页面被关掉时丢太多
       if (Date.now() - lastFlushAt > 150) { flush(); return; }
       if (!flushTimer) flushTimer = setTimeout(flush, 30);
