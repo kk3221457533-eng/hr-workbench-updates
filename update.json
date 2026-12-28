@@ -36,5 +36,171 @@
         "sha256": "a679c452ad8a36fbdaad7ba4495889973133acefcd4d472de725a92d3789f8dc"
       }
     ]
+  },
+  "workbench": {
+    "version": "2.0.3",
+    "notes": "顶部流体光影长条：浅色晨光水色、深色极夜极光；更新镜像顺序优化",
+    "installer": {
+      "parts": [
+        {
+          "path": "workbench-parts/part-001.b64",
+          "sha256": "b59089bd610a7428ed07f54478c7bc2f0040a1f9527f9b3d218f962284c34d31",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-002.b64",
+          "sha256": "6df8494b7f1cb24a0d8c1477de187929d11e997f6e51a62c50475e74bd6945fa",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-003.b64",
+          "sha256": "79cfad33b6e9e5f96007a1b89ac2c57ea189d8cc9bd4071baae55bc81c77bf71",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-004.b64",
+          "sha256": "791f9b27651004c038a84bcf904a6ed545b5e3394b220ab10307de7868c3d1b3",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-005.b64",
+          "sha256": "42b32136fed2205551641689f9b52d34e0130539fac5dbb8f2e6fd25545ea944",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-006.b64",
+          "sha256": "848dffef9ccf08c5bde89420bb273f729f4c94da4eac5d0d60ab92607f8bf46c",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-007.b64",
+          "sha256": "0d4c8f94179c1b857889d5688e30d85190ae02625c84e00130a020033cff1725",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-008.b64",
+          "sha256": "a314015641e720200395a3a9ab3151364f6af4a82beb0e21c2a8daf71bdd7d54",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-009.b64",
+          "sha256": "55a41bb88be032ff09a41c1edd88443d9df696d813abff3d1da88e6026623751",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-010.b64",
+          "sha256": "828ce0e5541d8c83698bc7d0be200c9936482fa0a837c01760a4bf7399e30826",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-011.b64",
+          "sha256": "2095478c3aa3f5fc1dbbe3baefac27f67686400b7fa2eecacd63ff100949cbcf",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-012.b64",
+          "sha256": "a14ca6a5e1965457f6c7e563a89cf1eeb1c8e26cbe742aedd23180b6a6e8ddf9",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-013.b64",
+          "sha256": "28b1ec6cd2cce3459cc0fe94e2c00c94342b78a047d4bdeb700a09783948a86f",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-014.b64",
+          "sha256": "a2b7fb5ca5f4dcaa05cb9368480c00d7f09ccba02453ee9a581ce2f882ffd002",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-015.b64",
+          "sha256": "8d97e2fd1151b528fb48ba7af6205b7efe0c18b20f42c24e976805e153686e34",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-016.b64",
+          "sha256": "585afc73c83759220f43ab356f3f54453e8b8c453fb220e0067cf47e93f1cb80",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-017.b64",
+          "sha256": "104f7d95bfaa73b41b9e105262b1310f87a66e2d7bf72b7273533564673a848f",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-018.b64",
+          "sha256": "7c97847ebccf79b69d5ed89b43e5a76f05616b8c0f0481f43cd2bd5f17bfa4bd",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-019.b64",
+          "sha256": "bc1f45bd7cb0172a51f821e5cdb1afeacca6cf6fa06aa8472e0655ee620a7729",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-020.b64",
+          "sha256": "16a3672c56bdb6d976c9a2d1ef38bebc150a9646b8c77f0018a43e1d967931f8",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-021.b64",
+          "sha256": "3de2b4f3789e97ad4b3b2fc6d71aa7e42b5c6c121732aeeef49ec58c7b7b0ca3",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-022.b64",
+          "sha256": "298112a3e06c39f085abaac42689524e825cc55df24927d6e5181952e19447bd",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-023.b64",
+          "sha256": "39465cc0f914127aedffbb822168b5c6b8a526f0393b7b9635cf8e80c88cc7eb",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-024.b64",
+          "sha256": "988d4c44f60fd80fff5fd965c19ac0a97f7fcb4cab8ea515711245c361404ecc",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-025.b64",
+          "sha256": "280f4c3738c14f837ebea7b2dc2a848fbd1741e59093785a0832f4bd0937ef6d",
+          "size": 3000000,
+          "encoding": "base64"
+        },
+        {
+          "path": "workbench-parts/part-026.b64",
+          "sha256": "e62997466e7fa5b52ca830ccb72750276699e32b9c5d047fb13cc47521002b1f",
+          "size": 1657447,
+          "encoding": "base64"
+        }
+      ],
+      "sha256": "5e1fe79f9930870fc14dff57d83d46313ba596cf53d475cf91a86af361fe0a92",
+      "size": 76657447
+    }
   }
 }
