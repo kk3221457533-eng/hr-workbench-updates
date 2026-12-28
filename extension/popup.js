@@ -21,3 +21,5 @@
     chrome.storage.local.set({ enabled: box.checked });
   });
 })();
+
+try { document.getElementById('extver').textContent = 'v' + chrome.runtime.getManifest().version; } catch (e) {}

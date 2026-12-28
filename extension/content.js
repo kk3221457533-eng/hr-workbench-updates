@@ -521,6 +521,9 @@
     headEl.addEventListener('click', () => {
       if (justDragged) { justDragged = false; return; }  // 拖动结束的这次 click 不当作折叠
       panel.classList.toggle('wb-collapsed');
+      const collapsed = panel.classList.contains('wb-collapsed');
+      if (miniEl) miniEl.style.display = collapsed ? 'inline-flex' : 'none';
+      if (titleEl) titleEl.style.display = collapsed && miniEl && miniEl.textContent ? 'none' : '';
     });
 
     headEl.addEventListener('dblclick', resetPos);
@@ -554,6 +557,7 @@
     headEl.appendChild(titleEl);
     miniEl = el('span', '', '');
     miniEl.id = 'wb-panel-mini';
+    miniEl.style.cssText = 'display:none;align-items:center;gap:2px;margin-left:6px;font-size:12px;font-weight:600;color:#1f2937;white-space:nowrap;overflow:hidden';
     headEl.appendChild(miniEl);
     const toggle = el('span', '', '—');
     toggle.id = 'wb-panel-toggle';
@@ -711,7 +715,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v1.1.1 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v1.1.2 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -801,8 +805,9 @@
      BOSS 详情抽屉把简历用 WASM 解密后直接画到 <canvas>，DOM 里读不到文字。
      主世界钩子（shadow-hook.js）把每次 fillText/strokeText 的文字+坐标转过来，
      这里按「绝对纵坐标」聚类成行、行内按 x 排序，还原出可读文本后本地匹配院校。 */
-  const canvasRecords = [];
+  let canvasRecords = [];
   let canvasProcTimer = null;
+  let lastCanvasAt = 0;
 
   function rebuildCanvasText(records) {
     // 加粗会同一位置画两遍 → 先按 (文本, x, 绝对y) 去重
@@ -857,8 +862,7 @@
     if (hits.length) {
       // 已命中：直接覆盖，后续“无命中的切片”不会把结果冲掉
       currentNet = { hits, source: 'canvas', time: Date.now() };
-    } else if (!currentNet || currentNet.source !== 'canvas' || !currentNet.hits || !currentNet.hits.length) {
-      // 尚无命中时也记录“已扫描但未命中”，保证切换候选人时不残留上一位的结果
+    } else {
       currentNet = { hits: [], source: 'canvas', time: Date.now() };
     }
     if (IS_TOP) refreshPanel(); else reportToTop();
@@ -869,13 +873,21 @@
     if (!d || d.__wbCanvas !== 1) return;
     if (e.source !== window && e.origin !== location.origin) return;
     if (!Array.isArray(d.records)) return;
+    const now = Date.now();
+    if (now - lastCanvasAt > 700) {
+      // 新一轮绘制 = 切换了候选人：清掉上一位的记录和结果，避免残留旧院校
+      canvasRecords = [];
+      currentNet = { hits: [], source: 'canvas', time: now };
+      if (IS_TOP) refreshPanel(); else reportToTop();
+    }
+    lastCanvasAt = now;
     for (const r of d.records) {
       if (r && typeof r.t === 'string' && r.t) canvasRecords.push(r);
     }
     // 上限保护：长简历滚动时避免无限累积
     if (canvasRecords.length > 40000) canvasRecords.splice(0, 10000);
     if (canvasProcTimer) clearTimeout(canvasProcTimer);
-    canvasProcTimer = setTimeout(processCanvasRecords, 400);
+    canvasProcTimer = setTimeout(processCanvasRecords, 150);
   }
   window.addEventListener('message', onCanvasMessage);
 
