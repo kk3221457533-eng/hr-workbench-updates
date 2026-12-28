@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "院校岗位标记助手",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "在BOSS直聘/智联招聘简历页标记院校：红底高=高中辅导，蓝底初=初中辅导，琥珀底待=待确认；详情抽屉在浮窗顶部显示当前候选人院校。全部本地处理，不联网。",
   "permissions": [
     "storage"

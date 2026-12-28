@@ -1,7 +1,7 @@
 {
   "extension": {
-    "version": "1.1.4",
-    "notes": "快速切换提速防空白；折叠小条布局修正",
+    "version": "1.1.5",
+    "notes": "切换滞后治理：绘制转发30ms、即时匹配",
     "files": [
       {
         "path": "extension/README.md",
@@ -13,7 +13,7 @@
       },
       {
         "path": "extension/content.js",
-        "sha256": "d52ac728a3b3b212c7c6978ed5eaf1a8fc84da74f7a39e3ee870045025f9284f"
+        "sha256": "a8fa18f99c9498632274b9b86195b9fdb394ebe4638048bdcaba8fccb452583a"
       },
       {
         "path": "extension/data/schools-data.js",
@@ -21,11 +21,11 @@
       },
       {
         "path": "extension/manifest.json",
-        "sha256": "6966a6847719a1ea75c205ba92742e318f2b90d0403d39dd3d9083d16a6a89e7"
+        "sha256": "834f96ab486a5bba6610d9bc81ed4970c558a1aee566cf8e8d1a4931e93efb8e"
       },
       {
         "path": "extension/popup.html",
-        "sha256": "149e8e54fb153cd7aa2c075f690745ca1d01bbe14ed0e58b18bde439914591da"
+        "sha256": "7aff123e34c1104344ce33e36d1e10535495e13ff13df95b470fb6ec68ad22e4"
       },
       {
         "path": "extension/popup.js",
@@ -33,7 +33,7 @@
       },
       {
         "path": "extension/shadow-hook.js",
-        "sha256": "f6cfc611356be94d00c671215036e0ac9dcdf4c57f0fd762d31fd24083ef2846"
+        "sha256": "174788bd061109ac102f3a4d03409e4633144f2054a8fb82b3782863b96f6848"
       }
     ]
   }

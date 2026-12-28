@@ -715,7 +715,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v1.1.4 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v1.1.5 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -808,6 +808,7 @@
   let canvasRecords = [];
   let canvasProcTimer = null;
   let lastCanvasAt = 0;
+  let switchGen = 0;
 
   function rebuildCanvasText(records) {
     // 加粗会同一位置画两遍 → 先按 (文本, x, 绝对y) 去重
@@ -887,7 +888,7 @@
     // 上限保护：长简历滚动时避免无限累积
     if (canvasRecords.length > 40000) canvasRecords.splice(0, 10000);
     if (canvasProcTimer) clearTimeout(canvasProcTimer);
-    canvasProcTimer = setTimeout(processCanvasRecords, 60);
+    canvasProcTimer = setTimeout(processCanvasRecords, 0);
   }
   window.addEventListener('message', onCanvasMessage);
 
@@ -895,6 +896,7 @@
   function resetCurrent() {
     canvasRecords = [];
     lastCanvasAt = 0;
+    switchGen++;
     if (resetTimer) clearTimeout(resetTimer);
     resetTimer = setTimeout(() => {
       if (!canvasRecords.length) {

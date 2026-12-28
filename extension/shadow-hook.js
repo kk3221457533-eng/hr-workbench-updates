@@ -127,8 +127,8 @@
       });
       if (records.length > 8000) records.splice(0, 3000);
       // 防抖 + 硬上限双重保障：连续绘制时也定期吐一批，避免页面被关掉时丢太多
-      if (Date.now() - lastFlushAt > 1200) { flush(); return; }
-      if (!flushTimer) flushTimer = setTimeout(flush, 200);
+      if (Date.now() - lastFlushAt > 150) { flush(); return; }
+      if (!flushTimer) flushTimer = setTimeout(flush, 30);
     }
 
     function flush() {
