@@ -1,47 +1,19 @@
 /* 辅导院校匹配助手 —— 页面样式 v0.2.7 */
 
-.wb-hit {
-  border-radius: 3px;
-  padding: 0 2px;
-  margin: 0 1px;
-  cursor: help;
-  font-weight: inherit;
-  color: inherit;
-}
+.wb-hit { cursor: help; color: inherit; font-weight: inherit; }
 
-/* 可做高中且可做初中：橙红系 */
-.wb-hit.wb-gh.wb-cz {
-  background: rgba(255, 87, 34, 0.20);
-  box-shadow: inset 0 -2px 0 0 #ff5722;
-}
 
-/* 仅可做高中、不可做初中：紫色系，和上面区分开 */
-.wb-hit.wb-gh:not(.wb-cz) {
-  background: rgba(156, 39, 176, 0.16);
-  box-shadow: inset 0 -2px 0 0 #9c27b0;
-}
 
-/* 待确认：黄色虚线下划线，不冒充命中 */
-.wb-hit.wb-pending {
-  background: rgba(255, 193, 7, 0.18);
-  box-shadow: inset 0 -2px 0 0 #f9a825;
-  text-decoration: underline dashed #f9a825 1px;
-  text-underline-offset: 2px;
-}
 
-/* 仅可做初中：蓝色系 */
-.wb-hit.wb-cz:not(.wb-gh) {
-  background: rgba(33, 150, 243, 0.17);
-  box-shadow: inset 0 -2px 0 0 #2196f3;
-}
 
-.wb-hit:hover {
-  background: rgba(255, 193, 7, 0.35) !important;
-}
+
+
+
+
+
 
 /* 从面板点击定位时的闪烁提示 */
 .wb-hit.wb-flash {
-  background: #ffd54f !important;
   outline: 2px solid #ff9800;
   outline-offset: 1px;
 }
@@ -275,3 +247,10 @@
   font-size: 10.5px;
   line-height: 1.55;
 }
+
+.wb-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:3px;border-radius:4px;color:#fff;font-size:10px;font-weight:600;line-height:1;vertical-align:middle;user-select:none;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wb-badge-gh{background:#e5484d}.wb-badge-cz{background:#2f6fed}.wb-badge-pending{background:#d97706}
+#wb-panel-mini{display:none;align-items:center;gap:2px;margin-left:6px;font-size:12px;font-weight:600;color:#1f2937;white-space:nowrap;overflow:hidden}
+#wb-panel.wb-collapsed #wb-panel-mini{display:inline-flex}
+#wb-panel.wb-collapsed #wb-panel-title{display:none}
+.wb-mini-name{overflow:hidden;text-overflow:ellipsis}

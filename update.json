@@ -1,7 +1,7 @@
 {
   "extension": {
-    "version": "1.1.0",
-    "notes": "详情抽屉当前候选人院校横幅（canvas绘字识别）",
+    "version": "1.1.1",
+    "notes": "校名只保留高/初/待徽章（去底色下划线）；浮窗缩小后仍同步显示当前候选人院校与徽章；诊断文字收起",
     "files": [
       {
         "path": "extension/README.md",
@@ -9,11 +9,11 @@
       },
       {
         "path": "extension/content.css",
-        "sha256": "6b1ecd7a110180a644a6ed4d26dbcad03171a5536f3aa04a91d62637f144bd29"
+        "sha256": "800e58125bb9c6b05262a3d861801ed452b15913164b94ba0e0035f1bbb3a2a8"
       },
       {
         "path": "extension/content.js",
-        "sha256": "285b10663444bc7048722d0dabce157a8e0c452de6ab24211e5bfd9ac1c626e1"
+        "sha256": "acca7cd7048c0b5b6ebd63603959aed1e7b5d639375c29e2b41e0bcbceef9118"
       },
       {
         "path": "extension/data/schools-data.js",
@@ -21,7 +21,7 @@
       },
       {
         "path": "extension/manifest.json",
-        "sha256": "e688763f5c1bb1139d8e2dbfcab66d4973a9dc3ac69c36222f9910ea8299ead8"
+        "sha256": "c3cea10d3c883ca5e1675b1c40953ad8e9b07bd8871d31163f3ebb7d0f6be90f"
       },
       {
         "path": "extension/popup.html",

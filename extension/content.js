@@ -219,6 +219,12 @@
     return '仅可做初中';
   }
 
+  function appendBadges(span, h) {
+    const mk = (cls, t) => { const b = document.createElement('b'); b.className = 'wb-badge ' + cls; b.textContent = t; span.appendChild(b); };
+    if (h.pending) mk('wb-badge-pending', '待');
+    else { if (h.school.g) mk('wb-badge-gh', '高'); if (h.school.c) mk('wb-badge-cz', '初'); }
+  }
+
   function markNode(node) {
     const text = node.nodeValue;
     if (!text || text.length < 3) return 0;
@@ -245,6 +251,7 @@
       span.setAttribute('data-wb-g', h.school.g ? '1' : '0');
       span.setAttribute('data-wb-c', h.school.c ? '1' : '0');
       if (h.pending) span.setAttribute('data-wb-pending', h.pending);
+      appendBadges(span, h);
       frag.appendChild(span);
       pos = h.end;
     }
@@ -313,6 +320,7 @@
             if (si !== firstSi) span.setAttribute('data-wb-seg', '1'); // 分段标记只计一次
             target.parentNode.insertBefore(span, target);
             span.appendChild(target);
+            if (e === h.end) appendBadges(span, h);
             total++;
           } catch (err) { /* 节点已失效，忽略 */ }
         }
@@ -335,14 +343,11 @@
      Shadow DOM 要单独穿透扫描、单独监听，标记样式也要注入进去，
      否则点进详情、左右切换候选人时院校不会被标记。 */
   const shadowRoots = new Set();
-  const SHADOW_STYLE = [
-    '.wb-hit{border-radius:3px;padding:0 2px;margin:0 1px;cursor:help}',
-    '.wb-hit.wb-gh.wb-cz{background:rgba(255,87,34,.20);box-shadow:inset 0 -2px 0 0 #ff5722}',
-    '.wb-hit.wb-gh:not(.wb-cz){background:rgba(156,39,176,.16);box-shadow:inset 0 -2px 0 0 #9c27b0}',
-    '.wb-hit.wb-cz:not(.wb-gh){background:rgba(33,150,243,.17);box-shadow:inset 0 -2px 0 0 #2196f3}',
-    '.wb-hit.wb-pending{background:rgba(255,193,7,.18);box-shadow:inset 0 -2px 0 0 #f9a825;text-decoration:underline dashed #f9a825 1px;text-underline-offset:2px}',
-    '.wb-hit.wb-flash{background:#ffd54f!important;outline:2px solid #ff9800;outline-offset:1px}',
-  ].join('');
+  const BADGE_CSS = '.wb-hit{cursor:help}' +
+    '.wb-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:3px;border-radius:4px;color:#fff;font-size:10px;font-weight:600;line-height:1;vertical-align:middle;user-select:none;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}' +
+    '.wb-badge-gh{background:#e5484d}.wb-badge-cz{background:#2f6fed}.wb-badge-pending{background:#d97706}' +
+    '.wb-hit.wb-flash{outline:2px solid #ff9800;outline-offset:1px}';
+  const SHADOW_STYLE = BADGE_CSS;
 
   function registerShadowRoot(root) {
     if (shadowRoots.has(root)) return;
@@ -418,7 +423,7 @@
 
   /* ================= 右下角面板 ================= */
 
-  let panel, listEl, headEl, titleEl, subEl, currentEl;
+  let panel, listEl, headEl, titleEl, subEl, currentEl, miniEl;
 
   /* ---- 面板位置：支持拖动 + 按站点分别记忆 ---- */
 
@@ -547,6 +552,9 @@
     titleEl = el('span', '', '院校匹配');
     titleEl.id = 'wb-panel-title';
     headEl.appendChild(titleEl);
+    miniEl = el('span', '', '');
+    miniEl.id = 'wb-panel-mini';
+    headEl.appendChild(miniEl);
     const toggle = el('span', '', '—');
     toggle.id = 'wb-panel-toggle';
     headEl.appendChild(toggle);
@@ -574,6 +582,7 @@
     body.appendChild(foot);
     const diag = el('div', '', '');
     diag.id = 'wb-panel-diag';
+    diag.style.display = 'none';
     body.appendChild(diag);
     panel.appendChild(body);
 
@@ -702,7 +711,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v0.3.0 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v1.1.1 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -716,6 +725,16 @@
       } else {
         currentEl.style.display = 'none';
         currentEl.textContent = '';
+      }
+    }
+    if (miniEl) {
+      const cur2 = currentCandidate();
+      miniEl.textContent = '';
+      if (cur2 && cur2.hits && cur2.hits.length) {
+        const h = cur2.hits[0];
+        miniEl.appendChild(el('span', 'wb-mini-name', h.n));
+        if (h.pending) miniEl.appendChild(el('b', 'wb-badge wb-badge-pending', '待'));
+        else { if (h.g) miniEl.appendChild(el('b', 'wb-badge wb-badge-gh', '高')); if (h.c) miniEl.appendChild(el('b', 'wb-badge wb-badge-cz', '初')); }
       }
     }
     const items = aggregate();
