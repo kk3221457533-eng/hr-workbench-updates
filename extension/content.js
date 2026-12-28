@@ -715,7 +715,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v1.1.3 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v1.1.4 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -849,7 +849,7 @@
   function processCanvasRecords() {
     canvasProcTimer = null;
     if (!canvasRecords.length) return;
-    const text = rebuildCanvasText(canvasRecords);
+    const text = rebuildCanvasText(canvasRecords).split('\n').filter(l=>/大学|学院|学校|University|College|教育经历/.test(l)).join('\n');
     const seen = new Map();
     if (text) {
       for (const h of scanText(text)) {
@@ -887,15 +887,21 @@
     // 上限保护：长简历滚动时避免无限累积
     if (canvasRecords.length > 40000) canvasRecords.splice(0, 10000);
     if (canvasProcTimer) clearTimeout(canvasProcTimer);
-    canvasProcTimer = setTimeout(processCanvasRecords, 150);
+    canvasProcTimer = setTimeout(processCanvasRecords, 60);
   }
   window.addEventListener('message', onCanvasMessage);
 
+  let resetTimer = null;
   function resetCurrent() {
     canvasRecords = [];
     lastCanvasAt = 0;
-    currentNet = { hits: [], source: 'canvas', time: Date.now() };
-    if (IS_TOP) refreshPanel(); else reportToTop();
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      if (!canvasRecords.length) {
+        currentNet = { hits: [], source: 'canvas', time: Date.now() };
+        if (IS_TOP) refreshPanel(); else reportToTop();
+      }
+    }, 900);
   }
   // 点左右切换按钮时立即清旧结果，等新候选人绘制后重新匹配
   document.addEventListener('click', (e) => {

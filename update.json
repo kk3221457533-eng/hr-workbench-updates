@@ -1,7 +1,7 @@
 {
   "extension": {
-    "version": "1.1.3",
-    "notes": "左右切换按钮点击即清旧院校重新匹配",
+    "version": "1.1.4",
+    "notes": "快速切换提速防空白；折叠小条布局修正",
     "files": [
       {
         "path": "extension/README.md",
@@ -9,11 +9,11 @@
       },
       {
         "path": "extension/content.css",
-        "sha256": "800e58125bb9c6b05262a3d861801ed452b15913164b94ba0e0035f1bbb3a2a8"
+        "sha256": "7d9248698371c9892ace7820c1781d621773abc614086f06f9754e79a522f663"
       },
       {
         "path": "extension/content.js",
-        "sha256": "1e8bb279c1a60475c448cd6dfe02ce8163dfd415a89b8a55f08381450bfbfa41"
+        "sha256": "d52ac728a3b3b212c7c6978ed5eaf1a8fc84da74f7a39e3ee870045025f9284f"
       },
       {
         "path": "extension/data/schools-data.js",
@@ -21,11 +21,11 @@
       },
       {
         "path": "extension/manifest.json",
-        "sha256": "c6586037889601918038d07b4c14505b989c8bcf8d7e06dc678f8ac142263422"
+        "sha256": "6966a6847719a1ea75c205ba92742e318f2b90d0403d39dd3d9083d16a6a89e7"
       },
       {
         "path": "extension/popup.html",
-        "sha256": "37a3028921cfb66d880538b99eaa3d5906331e1bc8fc3e6fe0ffad1b330a12ed"
+        "sha256": "149e8e54fb153cd7aa2c075f690745ca1d01bbe14ed0e58b18bde439914591da"
       },
       {
         "path": "extension/popup.js",

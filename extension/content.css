@@ -254,3 +254,7 @@
 #wb-panel.wb-collapsed #wb-panel-mini{display:inline-flex}
 #wb-panel.wb-collapsed #wb-panel-title{display:none}
 .wb-mini-name{overflow:hidden;text-overflow:ellipsis}
+
+#wb-panel.wb-collapsed{width:auto;min-width:180px}
+#wb-panel.wb-collapsed #wb-panel-head{padding:8px 10px}
+#wb-panel-toggle{margin-left:auto;flex:none}
