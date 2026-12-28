@@ -715,7 +715,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v1.1.2 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v1.1.3 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -874,7 +874,7 @@
     if (e.source !== window && e.origin !== location.origin) return;
     if (!Array.isArray(d.records)) return;
     const now = Date.now();
-    if (now - lastCanvasAt > 700) {
+    if (now - lastCanvasAt > 350) {
       // 新一轮绘制 = 切换了候选人：清掉上一位的记录和结果，避免残留旧院校
       canvasRecords = [];
       currentNet = { hits: [], source: 'canvas', time: now };
@@ -890,6 +890,26 @@
     canvasProcTimer = setTimeout(processCanvasRecords, 150);
   }
   window.addEventListener('message', onCanvasMessage);
+
+  function resetCurrent() {
+    canvasRecords = [];
+    lastCanvasAt = 0;
+    currentNet = { hits: [], source: 'canvas', time: Date.now() };
+    if (IS_TOP) refreshPanel(); else reportToTop();
+  }
+  // 点左右切换按钮时立即清旧结果，等新候选人绘制后重新匹配
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const btn = t.closest('button,a,[role="button"],[class*="next"],[class*="prev"],[class*="arrow"],[class*="switch"]');
+    if (!btn) return;
+    const label = (btn.getAttribute && (btn.getAttribute('aria-label') || btn.getAttribute('title') || '')) + ' ' + (btn.className || '');
+    const r = btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;
+    const edgeBtn = r && r.width <= 80 && r.height <= 80 && (r.left < 120 || r.right > window.innerWidth - 120);
+    if (/next|prev|arrow|switch|下一个|上一个/i.test(label) || edgeBtn) resetCurrent();
+  }, true);
+  let lastUrl = location.href;
+  setInterval(() => { if (location.href !== lastUrl) { lastUrl = location.href; resetCurrent(); } }, 500);
 
   function reportToTop() {
     if (IS_TOP) return;
