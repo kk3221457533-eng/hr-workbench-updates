@@ -166,6 +166,7 @@
       try { hook(typeof OffscreenCanvasRenderingContext2D !== 'undefined' ? OffscreenCanvasRenderingContext2D.prototype : null); } catch (e) { /* ignore */ }
     }, 0);
 
+    setInterval(flush, 250);
     window.addEventListener('pagehide', flush);
     window.addEventListener('beforeunload', flush);
   })();

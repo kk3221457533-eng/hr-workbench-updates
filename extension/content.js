@@ -586,7 +586,7 @@
     body.appendChild(foot);
     const diag = el('div', '', '');
     diag.id = 'wb-panel-diag';
-    diag.style.display = 'none';
+    diag.style.display='block';diag.style.fontSize='11px';diag.style.color='#666';diag.style.marginTop='6px';
     body.appendChild(diag);
     panel.appendChild(body);
 
@@ -716,7 +716,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v${(typeof chrome!=='undefined'&&chrome.runtime&&chrome.runtime.getManifest)?chrome.runtime.getManifest().version:'?'} · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v${(typeof chrome!=='undefined'&&chrome.runtime&&chrome.runtime.getManifest)?chrome.runtime.getManifest().version:'?'} · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length} · 本页画布${canvasRecords.length}条` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
