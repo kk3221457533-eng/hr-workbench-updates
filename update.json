@@ -1,7 +1,7 @@
 {
   "extension": {
-    "version": "1.1.6",
-    "notes": "院校识别不再空白：院校行即时匹配、空切片不冲掉结果、切换显示识别中",
+    "version": "1.1.7",
+    "notes": "修复院校识别不出：去掉入口去重、全文兜底匹配、识别中自动重试",
     "files": [
       {
         "path": "extension/README.md",
@@ -13,7 +13,7 @@
       },
       {
         "path": "extension/content.js",
-        "sha256": "52d3e88ee46d2295f4ffe5bdac9402a861f170d08537e3eb3e4c77d552892d40"
+        "sha256": "b662a49f688abb445a64f9d5d2ac18092731ee3a5554fc8a486a80b5d51e27b5"
       },
       {
         "path": "extension/data/schools-data.js",
@@ -21,7 +21,7 @@
       },
       {
         "path": "extension/manifest.json",
-        "sha256": "6e63fc057f8bcfc75d346af4b3fa54d7b8c8dc3c0af757d1366ffb45bf45d638"
+        "sha256": "b391482980da05a062040c4c8222e5e067e8f641a70156f9c9f4be60882a78a2"
       },
       {
         "path": "extension/popup.html",

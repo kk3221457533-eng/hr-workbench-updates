@@ -716,7 +716,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v1.1.6 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v1.1.7 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -855,10 +855,19 @@
   function processCanvasRecords() {
     canvasProcTimer = null;
     if (!canvasRecords.length) return;
-    const text = rebuildCanvasText(canvasRecords).split('\n').filter(l=>/大学|学院|学校|University|College|教育经历/.test(l)).join('\n');
+    const fullText = rebuildCanvasText(canvasRecords);
+    let text = fullText.split('\n').filter(l=>/大学|学院|学校|University|College|教育经历/.test(l)).join('\n');
     const seen = new Map();
     if (text) {
       for (const h of scanText(text)) {
+        if (!seen.has(h.school.n)) {
+          seen.set(h.school.n, { n: h.school.n, g: h.school.g, c: h.school.c, pending: h.pending || '' });
+        }
+      }
+    }
+    if (!seen.size && fullText) {
+      // 校名被拆行时关键词行匹配不到：全文兜底扫一遍
+      for (const h of scanText(fullText.replace(/\n/g, ''))) {
         if (!seen.has(h.school.n)) {
           seen.set(h.school.n, { n: h.school.n, g: h.school.g, c: h.school.c, pending: h.pending || '' });
         }
@@ -887,16 +896,10 @@
     let hasKeyword = false;
     for (const r of d.records) {
       if (!r || typeof r.t !== 'string' || !r.t) continue;
-      const key = r.t + '|' + Math.round(r.x || 0) + '|' + Math.round((r.y || 0) + (r.ty || 0));
-      if (canvasSeen.has(key)) continue;
-      canvasSeen.add(key);
       canvasRecords.push(r);
       if (/大学|学院|学校|University|College/.test(r.t)) hasKeyword = true;
     }
-    if (canvasRecords.length > 20000) {
-      canvasRecords.splice(0, 8000);
-      canvasSeen = new Set(canvasRecords.map((r) => r.t + '|' + Math.round(r.x || 0) + '|' + Math.round((r.y || 0) + (r.ty || 0))));
-    }
+    if (canvasRecords.length > 30000) canvasRecords.splice(0, 12000);
     if (hasKeyword) {
       // 院校行刚画出来：立刻匹配，不等防抖
       if (canvasProcTimer) { clearTimeout(canvasProcTimer); canvasProcTimer = null; }
@@ -936,6 +939,9 @@
     const edgeBtn = r && r.width <= 80 && r.height <= 80 && (r.left < 120 || r.right > window.innerWidth - 120);
     if (/next|prev|arrow|switch|下一个|上一个/i.test(label) || edgeBtn) resetCurrent();
   }, true);
+  setInterval(() => {
+    if (!genHasHits && canvasRecords.length) processCanvasRecords();
+  }, 400);
   let lastUrl = location.href;
   setInterval(() => { if (location.href !== lastUrl) { lastUrl = location.href; resetCurrent(); } }, 500);
 
