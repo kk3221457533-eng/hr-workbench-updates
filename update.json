@@ -1,7 +1,7 @@
 {
   "extension": {
-    "version": "1.1.9",
-    "notes": "修复抽屉小窗空白/识别中卡住：DOM教育经历兜底匹配，切换立刻识别中不空白不串人不自丢，单字徽章",
+    "version": "1.2.0",
+    "notes": "抽屉识别诊断+画布定时转发，定位卡识别中",
     "files": [
       {
         "path": "extension/README.md",
@@ -13,7 +13,7 @@
       },
       {
         "path": "extension/content.js",
-        "sha256": "9eb0b3f0e48517abdc062c94c115fa4b98562984b009c9f68dc72ce0fdfeece1"
+        "sha256": "eacd0c711a7c29b7d3ed18dc274929849b048704739d4ccf9adbe24a2badd664"
       },
       {
         "path": "extension/data/schools-data.js",
@@ -21,7 +21,7 @@
       },
       {
         "path": "extension/manifest.json",
-        "sha256": "aa93523a331638e7c286ad890dcd25769402915dc7a0416df4399c0486d1751c"
+        "sha256": "484fb789ef1d21a2e9da6f5bd52a21eb997c5ce1334f8071eb9a2365b8a659d3"
       },
       {
         "path": "extension/popup.html",
@@ -33,7 +33,7 @@
       },
       {
         "path": "extension/shadow-hook.js",
-        "sha256": "a679c452ad8a36fbdaad7ba4495889973133acefcd4d472de725a92d3789f8dc"
+        "sha256": "a51a8dabee1d09cd3aa71411f2b185235dc10cded67cf4751f90eb1f688e8d2a"
       }
     ]
   },
