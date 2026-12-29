@@ -673,14 +673,14 @@
     for (const h of hits) {
       currentEl.appendChild(el('span', 'wb-cur-name', h.n));
       if (h.pending) {
-        currentEl.appendChild(el('b', 'wb-tag-pending', '待确认'));
+        currentEl.appendChild(el('b', 'wb-badge wb-badge-pending', '待'));
       } else if (h.g && h.c) {
-        currentEl.appendChild(el('b', 'wb-tag-gh', '高中'));
-        currentEl.appendChild(el('b', 'wb-tag-cz', '初中'));
+        currentEl.appendChild(el('b', 'wb-badge wb-badge-gh', '高'));
+        currentEl.appendChild(el('b', 'wb-badge wb-badge-cz', '初'));
       } else if (h.g) {
-        currentEl.appendChild(el('b', 'wb-tag-ghonly', '仅高中'));
+        currentEl.appendChild(el('b', 'wb-badge wb-badge-gh', '高'));
       } else if (h.c) {
-        currentEl.appendChild(el('b', 'wb-tag-cz', '初中'));
+        currentEl.appendChild(el('b', 'wb-badge wb-badge-cz', '初'));
       }
     }
   }
@@ -716,7 +716,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v1.1.8 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v${(typeof chrome!=='undefined'&&chrome.runtime&&chrome.runtime.getManifest)?chrome.runtime.getManifest().version:'?'} · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -759,14 +759,14 @@
       const li = el('li');
       li.appendChild(el('span', 'wb-name', it.name));
       if (it.pending) {
-        li.appendChild(el('b', 'wb-tag-pending', '待确认'));
+        li.appendChild(el('b', 'wb-badge wb-badge-pending', '待'));
       } else if (it.g && it.c) {
-        li.appendChild(el('b', 'wb-tag-gh', '高中'));
-        li.appendChild(el('b', 'wb-tag-cz', '初中'));
+        li.appendChild(el('b', 'wb-badge wb-badge-gh', '高'));
+        li.appendChild(el('b', 'wb-badge wb-badge-cz', '初'));
       } else if (it.g) {
-        li.appendChild(el('b', 'wb-tag-ghonly', '仅高中'));
+        li.appendChild(el('b', 'wb-badge wb-badge-gh', '高'));
       } else if (it.c) {
-        li.appendChild(el('b', 'wb-tag-cz', '初中'));
+        li.appendChild(el('b', 'wb-badge wb-badge-cz', '初'));
       }
       if (it.count > 1) li.appendChild(el('span', 'wb-cnt', '×' + it.count));
       li.title = it.pending ? '待确认：' + it.pending + '（点击定位）' : '点击定位到页面上的标记';
@@ -910,28 +910,49 @@
   }
   window.addEventListener('message', onCanvasMessage);
 
-  let resetTimer = null;
+  /* DOM 兜底：抽屉文字若在 DOM/Shadow 里（或 canvas 钩子未装上），
+     从「教育经历」段落直接匹配当前院校。只取最后一段，避免列表页串人。 */
+  let lastDomSig = '';
+  function detectDomCurrent() {
+    try {
+      const texts = [];
+      if (document.body) texts.push(document.body.innerText || '');
+      for (const root of shadowRoots) { try { texts.push(root.textContent || ''); } catch (e) {} }
+      let best = null;
+      for (const t of texts) {
+        const idx = t.lastIndexOf('教育经历');
+        if (idx < 0) continue;
+        const seg = t.slice(idx, idx + 600);
+        const seen = new Map();
+        for (const h of scanText(seg)) {
+          if (!seen.has(h.school.n)) seen.set(h.school.n, { n: h.school.n, g: h.school.g, c: h.school.c, pending: h.pending || '' });
+        }
+        if (seen.size) best = [...seen.values()];
+      }
+      if (!best || !best.length) return;
+      const sig = best.map((h) => h.n).join('|');
+      if (sig === lastDomSig && genHasHits) return;
+      lastDomSig = sig;
+      genHasHits = true;
+      currentNet = { hits: best, source: 'dom', time: Date.now() };
+      if (IS_TOP) refreshPanel(); else reportToTop();
+    } catch (e) { /* ignore */ }
+  }
+  setInterval(detectDomCurrent, 500);
+
   function resetCurrent() {
     canvasRecords = [];
     canvasSeen = new Set();
     genHasHits = false;
     lastCanvasAt = 0;
     switchGen++;
-    // 先保留上一位院校，等新院校识别出来直接替换；2.5秒没新结果才转识别中
-    // （静态页面不会重绘，误触发重置时院校不会丢）
-    if (resetTimer) clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => {
-      if (!genHasHits) {
-        currentNet = { hits: [], pending: true, source: 'canvas', time: Date.now() };
-        if (IS_TOP) refreshPanel(); else reportToTop();
-        setTimeout(() => {
-          if (!genHasHits) {
-            currentNet = { hits: [], source: 'canvas', time: Date.now() };
-            if (IS_TOP) refreshPanel(); else reportToTop();
-          }
-        }, 4000);
-      }
-    }, 2500);
+    lastDomSig = '';
+    // 切换立刻显示识别中：不留上一位（不串人），也不空白；
+    // 没有新结果就一直识别中，绝不定时变空白/自己丢失。
+    currentNet = { hits: [], pending: true, source: 'switch', time: Date.now() };
+    if (IS_TOP) refreshPanel(); else reportToTop();
+    setTimeout(detectDomCurrent, 350);
+    setTimeout(detectDomCurrent, 900);
   }
   // 点左右切换按钮时立即清旧结果，等新候选人绘制后重新匹配
   document.addEventListener('click', (e) => {
