@@ -716,7 +716,7 @@
         return line;
       });
       diagEl.textContent =
-        `扩展 v1.1.7 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
+        `扩展 v1.1.8 · 子页面 ${frameItems.size} · Shadow ${shadowRoots.size} · iframe ${hosts.length}` +
         (hosts.length ? `\niframe: ${hosts.join(' | ')}` : '') +
         (frameLines.length ? `\n${frameLines.join('\n')}` : '');
       diagEl.style.whiteSpace = 'pre-wrap';
@@ -917,14 +917,19 @@
     genHasHits = false;
     lastCanvasAt = 0;
     switchGen++;
-    // 立刻显示识别中，不留旧院校、不空白
-    currentNet = { hits: [], pending: true, source: 'canvas', time: Date.now() };
-    if (IS_TOP) refreshPanel(); else reportToTop();
+    // 先保留上一位院校，等新院校识别出来直接替换；2.5秒没新结果才转识别中
+    // （静态页面不会重绘，误触发重置时院校不会丢）
     if (resetTimer) clearTimeout(resetTimer);
     resetTimer = setTimeout(() => {
       if (!genHasHits) {
-        currentNet = { hits: [], source: 'canvas', time: Date.now() };
+        currentNet = { hits: [], pending: true, source: 'canvas', time: Date.now() };
         if (IS_TOP) refreshPanel(); else reportToTop();
+        setTimeout(() => {
+          if (!genHasHits) {
+            currentNet = { hits: [], source: 'canvas', time: Date.now() };
+            if (IS_TOP) refreshPanel(); else reportToTop();
+          }
+        }, 4000);
       }
     }, 2500);
   }
@@ -935,9 +940,7 @@
     const btn = t.closest('button,a,[role="button"],[class*="next"],[class*="prev"],[class*="arrow"],[class*="switch"]');
     if (!btn) return;
     const label = (btn.getAttribute && (btn.getAttribute('aria-label') || btn.getAttribute('title') || '')) + ' ' + (btn.className || '');
-    const r = btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;
-    const edgeBtn = r && r.width <= 80 && r.height <= 80 && (r.left < 120 || r.right > window.innerWidth - 120);
-    if (/next|prev|arrow|switch|下一个|上一个/i.test(label) || edgeBtn) resetCurrent();
+    if (/next|prev|arrow|switch|下一个|上一个/i.test(label)) resetCurrent();
   }, true);
   setInterval(() => {
     if (!genHasHits && canvasRecords.length) processCanvasRecords();

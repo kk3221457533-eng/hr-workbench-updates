@@ -1,7 +1,7 @@
 {
   "extension": {
-    "version": "1.1.7",
-    "notes": "修复院校识别不出：去掉入口去重、全文兜底匹配、识别中自动重试",
+    "version": "1.1.8",
+    "notes": "修复院校识别后自动丢失变识别中：只认真切换按钮、重置保留院校等新结果",
     "files": [
       {
         "path": "extension/README.md",
@@ -13,7 +13,7 @@
       },
       {
         "path": "extension/content.js",
-        "sha256": "b662a49f688abb445a64f9d5d2ac18092731ee3a5554fc8a486a80b5d51e27b5"
+        "sha256": "26e7c0287726b6a016e1862bf974934b61d0bbe74cd429857f1b28ca56ded2aa"
       },
       {
         "path": "extension/data/schools-data.js",
@@ -21,7 +21,7 @@
       },
       {
         "path": "extension/manifest.json",
-        "sha256": "b391482980da05a062040c4c8222e5e067e8f641a70156f9c9f4be60882a78a2"
+        "sha256": "127959dfb8beba082c7a0796f444c2f0852d948f95fc5c0aaa441bb8976f1bef"
       },
       {
         "path": "extension/popup.html",
