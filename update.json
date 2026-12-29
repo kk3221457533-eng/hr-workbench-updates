@@ -1,7 +1,7 @@
 {
   "extension": {
-    "version": "1.1.8",
-    "notes": "修复院校识别后自动丢失变识别中：只认真切换按钮、重置保留院校等新结果",
+    "version": "1.1.9",
+    "notes": "修复抽屉小窗空白/识别中卡住：DOM教育经历兜底匹配，切换立刻识别中不空白不串人不自丢，单字徽章",
     "files": [
       {
         "path": "extension/README.md",
@@ -13,7 +13,7 @@
       },
       {
         "path": "extension/content.js",
-        "sha256": "26e7c0287726b6a016e1862bf974934b61d0bbe74cd429857f1b28ca56ded2aa"
+        "sha256": "9eb0b3f0e48517abdc062c94c115fa4b98562984b009c9f68dc72ce0fdfeece1"
       },
       {
         "path": "extension/data/schools-data.js",
@@ -21,7 +21,7 @@
       },
       {
         "path": "extension/manifest.json",
-        "sha256": "127959dfb8beba082c7a0796f444c2f0852d948f95fc5c0aaa441bb8976f1bef"
+        "sha256": "aa93523a331638e7c286ad890dcd25769402915dc7a0416df4399c0486d1751c"
       },
       {
         "path": "extension/popup.html",
